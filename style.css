@@ -1,0 +1,263 @@
+/* ===== Global Reset ===== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+:root {
+    --primary: #FF6F3C;
+    --secondary: #FF7F50;
+    --dark: #1A1A1A;
+    --light: #ffffff;
+    --gray: #f8f8f8;
+}
+
+body {
+    background: var(--light);
+    color: var(--dark);
+}
+
+/* ===== Navbar ===== */
+nav {
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+    transition: all 0.4s ease;
+}
+
+nav.transparent {
+    background: white;
+}
+
+nav.solid {
+    background: var(--light);
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+nav .logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+nav ul {
+    display: flex;
+    gap: 30px;
+    list-style: none;
+}
+
+nav ul li a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+nav ul li a:hover {
+    color: var(--primary);
+}
+
+/* ===== Hero Section (Diagonal Split) ===== */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 90vh;
+    position: relative;
+    overflow: hidden;
+    background-color: #ffece5;
+}
+
+.hero .text {
+    width: 55%;
+    padding: 50px;
+    z-index: 2;
+}
+
+.hero .text h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+    line-height: 1.2;
+    color: var(--primary);
+}
+
+.hero .text p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+.hero .text .btn {
+    padding: 12px 30px;
+    background: var(--primary);
+    color: var(--light);
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.hero .text .btn:hover {
+    filter: brightness(0.9);
+}
+
+.hero .image {
+    width: 50%;
+    height: 100%;
+    background: var(--secondary);
+    clip-path: polygon(20% 0%, 100% 0%, 80% 100%, 0% 100%);
+    position: relative;
+}
+
+/* ===== Floating Elements ===== */
+.floating {
+    position: absolute;
+    animation: float 6s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-20px); }
+}
+
+/* ===== Section Styling ===== */
+section {
+    padding: 100px 7%;
+}
+
+.section-title {
+    font-size: 36px;
+    text-align: left;
+    margin-bottom: 60px;
+    color: var(--primary);
+    
+}
+
+.testing {
+    background-color: #ffece5;
+}
+
+/* ===== Services (Left-aligned cards) ===== */
+.services-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.service-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+    
+}
+
+.service-box.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.service-box svg {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+}
+
+/* ===== Portfolio ===== */
+.portfolio-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+.port-card {
+    display: flex;
+    gap: 20px;
+    align-items: center;
+    padding: 20px;
+    background: var(--gray);
+    border-radius: 8px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease;
+}
+
+.port-card.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.port-card img {
+    width: 200px;
+    border-radius: 6px;
+}
+
+/* ===== About Section ===== */
+.about-text {
+    max-width: 700px;
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* ===== Contact Form ===== */
+form {
+    max-width: 600px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form input, form textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+form button {
+    padding: 12px;
+    border-radius: 6px;
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+form button:hover {
+    filter: brightness(0.9);
+}
+
+/* ===== Footer ===== */
+footer {
+    padding: 40px 0;
+    text-align: center;
+    background: var(--dark);
+    color: #fff;
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1024px) {
+    .hero {
+        flex-direction: column-reverse;
+    }
+    .hero .text, .hero .image {
+        width: 100%;
+    }
+    .hero .text {
+        text-align: center;
+        padding: 30px;
+    }
+}
